@@ -1,24 +1,16 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api;
 
-use App\Models\Permiso;
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
-class PermisoController extends Controller
+class PeriodoController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
-    {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
     {
         //
     }
@@ -34,15 +26,7 @@ class PermisoController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Permiso $permiso)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Permiso $permiso)
+    public function show(string $id)
     {
         //
     }
@@ -50,7 +34,7 @@ class PermisoController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Permiso $permiso)
+    public function update(Request $request, string $id)
     {
         //
     }
@@ -58,7 +42,7 @@ class PermisoController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Permiso $permiso)
+    public function destroy(string $id)
     {
         //
     }
