@@ -2,8 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Models\Usuario;
 use App\Models\Role;
+use App\Models\Usuario;
+use Exception;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -12,14 +13,12 @@ class AdminUserSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Crear o verificar el rol Administrador
-        $rolAdmin = Role::firstOrCreate(
-            ['nombre' => 'Administrador'],
-            [
-                'descripcion' => 'Acceso total a todos los módulos del sistema SIGMA',
-                'estatus' => 1,
-            ]
-        );
+        // 1. Buscar el rol Administrador creado previamente en RolSeeder
+        $rolAdmin = Role::where('nombre', 'Administrador')->first();
+
+        if (!$rolAdmin) {
+            throw new Exception("El rol 'Administrador' no existe. Ejecuta primero RolSeeder.");
+        }
 
         // 2. Crear o verificar el usuario administrador en la tabla 'usuarios'
         $admin = Usuario::firstOrCreate(
@@ -34,7 +33,7 @@ class AdminUserSeeder extends Seeder
                 'municipio'        => 'Guacara',
                 'parroquia'        => 'Guacara',
                 'telefono'         => '04120000000',
-                'clave'            => Hash::make('admin_sigma'),
+                'clave'            => Hash::make('123456'),
                 'estatus'          => 1,
             ]
         );
