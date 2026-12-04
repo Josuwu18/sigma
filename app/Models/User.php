@@ -8,6 +8,7 @@ namespace App\Models;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Laravel\Sanctum\HasApiTokens;
 
 /**
  * Class User
@@ -25,6 +26,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 class User extends Model
 {
+	use HasApiTokens;
+
 	protected $table = 'users';
 
 	protected $casts = [
@@ -43,4 +46,5 @@ class User extends Model
 		'password',
 		'remember_token'
 	];
+	
 }
